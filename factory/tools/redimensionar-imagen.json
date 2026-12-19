@@ -1,0 +1,14 @@
+{
+  "id": "redimensionar-imagen",
+  "category": "imagenes",
+  "title": "Redimensionar imagen",
+  "needsSource": false,
+  "params": {
+    "width": {
+      "type": "number",
+      "min": 16,
+      "max": 10000,
+      "unit": "px"
+    }
+  }
+}

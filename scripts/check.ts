@@ -7,7 +7,11 @@ import { spawnSync } from 'node:child_process';
 const node = process.execPath;
 const steps: { name: string; cmd: string; args: string[]; env?: Record<string, string> }[] = [
   { name: 'lint', cmd: 'pnpm', args: ['exec', 'biome', 'check', '.'] },
-  { name: 'tipos (ts)', cmd: 'pnpm', args: ['exec', 'tsc', '-p', 'tsconfig.json'] },
+  {
+    name: 'tipos (ts)',
+    cmd: 'pnpm',
+    args: ['exec', 'tsc', '-p', 'tsconfig.json', '--pretty', 'false'],
+  },
   { name: 'tipos (astro)', cmd: 'pnpm', args: ['--filter', 'web', 'exec', 'astro', 'check'] },
   { name: 'factory', cmd: node, args: ['packages/factory/src/cli.ts', 'validate'] },
   {

@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { relative } from 'node:path';
 import { parseArgs } from 'node:util';
 import {
   createPreset,
+  createPresets,
   createSource,
   createTool,
   FactoryError,
@@ -15,6 +17,7 @@ const root = findRoot(import.meta.dirname);
 const USAGE = `Uso:
   pnpm new:tool <id> --category <categoría> --title "<título>" [--needs-source]
   pnpm new:preset <herramienta> <slug> --title "<título>" [--description "<texto>"]
+  pnpm new:presets <lote.json>   (lista de presets; todo o nada)
   pnpm new:source <id> --title "<título>" --publisher "<organismo>" --url <https://…> --quote "<extracto literal>"
   node packages/factory/src/cli.ts validate`;
 
@@ -44,6 +47,10 @@ function main(): number {
   } else if (command === 'preset' && a && b) {
     const file = createPreset(root, { tool: a, slug: b, title, description: values.description });
     console.log(`Creado: ${relative(root, file)} (NEEDS_REVIEW hasta completarlo)`);
+  } else if (command === 'presets' && a) {
+    const list = JSON.parse(readFileSync(a, 'utf8'));
+    const files = createPresets(root, list);
+    console.log(`Creados ${files.length} presets`);
   } else if (command === 'source' && a) {
     const file = createSource(root, {
       id: a,

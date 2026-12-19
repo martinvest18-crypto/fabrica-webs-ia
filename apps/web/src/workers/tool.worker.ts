@@ -19,14 +19,14 @@ export type WorkerResponse =
   | { ok: false; error: string };
 
 const scope = self as unknown as {
-  onmessage: ((e: MessageEvent<WorkerRequest>) => void) | null;
+  onmessage: ((e: MessageEvent<WorkerRequest>) => void | Promise<void>) | null;
   postMessage(message: WorkerResponse, transfer?: Transferable[]): void;
 };
 
-scope.onmessage = (event) => {
+scope.onmessage = async (event) => {
   const { tool, params, bytes } = event.data;
   try {
-    const r = runTool(tool, bytes, params);
+    const r = await runTool(tool, bytes, params);
     scope.postMessage({ ok: true, ...r }, [r.bytes.buffer as ArrayBuffer]);
   } catch (e) {
     const error =

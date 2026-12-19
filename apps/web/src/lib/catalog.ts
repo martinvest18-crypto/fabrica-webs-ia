@@ -33,6 +33,28 @@ export const presetsIn = (category: string) =>
 export const presetPath = (p: PresetFile) => `/${toolOf(p).category}/${p.slug}/`;
 export const categoryPath = (id: string) => `/${id}/`;
 
+/** Herramientas de una categoría con sus presets publicados, en orden de factory/tools. */
+export function toolsIn(category: string): { tool: ToolFile; presets: PresetFile[] }[] {
+  return factory.tools
+    .filter((t) => t.category === category)
+    .map((tool) => ({ tool, presets: sortPresets(presets.filter((p) => p.tool === tool.id)) }))
+    .filter((g) => g.presets.length > 0);
+}
+
+/** Orden natural: por el primer parámetro numérico (50 KB, 100 KB… 1 MB); si no hay, por archivo. */
+export function sortPresets(list: PresetFile[]): PresetFile[] {
+  const key = (p: PresetFile) =>
+    Object.values(p.params).find((v) => typeof v === 'number') as number | undefined;
+  return [...list].sort((a, b) => (key(a) ?? 0) - (key(b) ?? 0));
+}
+
+/** Recorta un texto a `max` caracteres sin partir palabras. */
+export function truncate(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:]$/, '')}…`;
+}
+
 /** Todas las páginas indexables (las mismas que van al sitemap). */
 export function indexablePaths(): string[] {
   return ['/', ...categories.map((c) => categoryPath(c.id)), ...presets.map(presetPath)];

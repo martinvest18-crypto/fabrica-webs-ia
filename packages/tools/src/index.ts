@@ -1,18 +1,24 @@
-import { type ToolDefinition, ToolError, type ToolResult } from './engine.ts';
+import { type Params, type ToolDefinition, ToolError, type ToolResult } from './engine.ts';
+import { comprimirImagen } from './imagen/comprimir.ts';
+import { convertirImagen } from './imagen/convertir.ts';
+import { girarImagen } from './imagen/girar.ts';
+import { recortarImagen } from './imagen/recortar.ts';
+import { redimensionarImagen } from './imagen/redimensionar.ts';
 import { metadatosFoto } from './metadatos-foto/index.ts';
 
-export { type ToolDefinition, ToolError, type ToolResult };
+export { type Params, type ToolDefinition, ToolError, type ToolResult };
 
 /** Registro: id de factory/tools/<id>.json → implementación. */
 export const TOOLS: Record<string, ToolDefinition> = {
   'metadatos-foto': metadatosFoto,
+  'comprimir-imagen': comprimirImagen,
+  'convertir-imagen': convertirImagen,
+  'redimensionar-imagen': redimensionarImagen,
+  'recortar-imagen': recortarImagen,
+  'girar-imagen': girarImagen,
 };
 
-export function runTool(
-  id: string,
-  input: Uint8Array,
-  params: Record<string, unknown>,
-): ToolResult {
+export async function runTool(id: string, input: Uint8Array, params: Params): Promise<ToolResult> {
   const tool = TOOLS[id];
   if (!tool) throw new ToolError(`Herramienta desconocida: ${id}.`);
   if (input.length === 0) throw new ToolError('El archivo está vacío.');

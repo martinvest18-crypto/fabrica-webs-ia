@@ -118,8 +118,8 @@ function summary(mode: Mode, hadGps: boolean, removed: string[], orientation: nu
 }
 
 export const metadatosFoto: ToolDefinition = {
-  accept: '.jpg,.jpeg,image/jpeg',
-  inputLabel: 'Elige una foto JPEG',
+  accept: () => '.jpg,.jpeg,image/jpeg',
+  inputLabel: () => 'Elige una foto JPEG',
   maxBytes: 50 * 1024 * 1024,
   run(input, params) {
     const mode = params.mode;

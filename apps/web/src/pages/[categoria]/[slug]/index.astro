@@ -2,7 +2,14 @@
 import { CATEGORIES, type PresetFile } from '@fabrica/factory';
 import ToolRunner from '../../../components/ToolRunner.astro';
 import Base from '../../../layouts/Base.astro';
-import { categoryPath, presetPath, presets, site, toolOf } from '../../../lib/catalog.ts';
+import {
+  categoryPath,
+  presetPath,
+  presets,
+  site,
+  sortPresets,
+  toolOf,
+} from '../../../lib/catalog.ts';
 
 export function getStaticPaths() {
   return presets.map((p) => ({
@@ -13,8 +20,8 @@ export function getStaticPaths() {
 const { preset } = Astro.props as { preset: PresetFile };
 const tool = toolOf(preset);
 const category = CATEGORIES.find((c) => c.id === tool.category);
-const related = presets.filter(
-  (p) => p.slug !== preset.slug && toolOf(p).category === tool.category,
+const related = sortPresets(
+  presets.filter((p) => p.slug !== preset.slug && p.tool === preset.tool),
 );
 const abs = (path: string) => new URL(path, site.siteUrl).href;
 const jsonLd = [
@@ -62,7 +69,7 @@ const jsonLd = [
   {
     related.length > 0 && (
       <section>
-        <h2>Otras herramientas de {category?.name.toLowerCase()}</h2>
+        <h2>Otras opciones: {tool.title.toLowerCase()}</h2>
         <ul>
           {related.map((p) => (
             <li>
@@ -73,4 +80,7 @@ const jsonLd = [
       </section>
     )
   }
+  <p>
+    <a href={categoryPath(tool.category)}>Ver todas las herramientas de {category?.name.toLowerCase()}</a>
+  </p>
 </Base>

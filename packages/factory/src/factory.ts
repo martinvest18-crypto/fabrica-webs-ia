@@ -180,6 +180,38 @@ export function createPreset(
   return file;
 }
 
+export type PresetInput = Omit<PresetFile, 'sources' | 'status'> & {
+  sources?: string[];
+  status?: Status;
+};
+
+/**
+ * Crea varios presets de golpe. Todo o nada: si el lote tiene un duplicado, una página clonada
+ * o un preset READY incompleto, no se escribe ningún archivo.
+ */
+export function createPresets(root: string, list: PresetInput[]): string[] {
+  const f = loadFactory(root);
+  const batch: PresetFile[] = list.map((p) => ({
+    slug: p.slug,
+    tool: p.tool,
+    title: p.title.trim(),
+    description: p.description.trim(),
+    intro: p.intro.trim(),
+    params: p.params,
+    sources: p.sources ?? [],
+    status: p.status ?? 'NEEDS_REVIEW',
+  }));
+  for (const p of batch) checkSlug(p.slug, 'Slug');
+  const errors = validateFactory({ ...f, presets: [...f.presets, ...batch] });
+  if (errors.length)
+    throw new FactoryError(`Lote rechazado, no se ha creado nada:\n  ${errors.join('\n  ')}`);
+  return batch.map((p) => {
+    const file = join(dirOf(root, 'presets'), p.tool, `${p.slug}.json`);
+    write(file, p);
+    return file;
+  });
+}
+
 export function createSource(
   root: string,
   input: Omit<SourceFile, 'retrievedAt'> & { retrievedAt?: string },

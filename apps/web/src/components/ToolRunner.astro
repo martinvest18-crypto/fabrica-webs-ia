@@ -12,8 +12,8 @@ if (!def) throw new Error(`Herramienta sin implementación: ${tool}`);
 
 <div class="card runner" data-tool-runner data-tool={tool} data-params={JSON.stringify(params)}>
   <label>
-    <strong>{def.inputLabel}</strong><br />
-    <input type="file" accept={def.accept} data-input />
+    <strong>{def.inputLabel(params)}</strong><br />
+    <input type="file" accept={def.accept(params)} data-input />
   </label>
   <p role="status" aria-live="polite" data-status></p>
   <a data-download hidden>Descargar resultado</a>

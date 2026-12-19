@@ -1,0 +1,12 @@
+{
+  "id": "girar-imagen",
+  "category": "imagenes",
+  "title": "Girar o voltear imagen",
+  "needsSource": false,
+  "params": {
+    "op": {
+      "type": "enum",
+      "values": ["derecha", "izquierda", "180", "espejo", "vertical"]
+    }
+  }
+}
