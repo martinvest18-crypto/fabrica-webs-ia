@@ -1,0 +1,12 @@
+{
+  "slug": "comprimir-imagen-50-kb",
+  "tool": "comprimir-imagen",
+  "title": "Comprimir una imagen a 50 KB",
+  "description": "Reduce el peso de una foto JPG, PNG o WebP hasta 50 KB, ideal para formularios con un límite estricto. Gratis y sin subir el archivo.",
+  "intro": "Muchos formularios online solo aceptan imágenes muy ligeras. La herramienta busca la mejor calidad posible por debajo de 50 KB y, si hace falta, reduce un poco el tamaño en píxeles.",
+  "params": {
+    "targetKB": 50
+  },
+  "sources": [],
+  "status": "READY"
+}

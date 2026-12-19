@@ -1,0 +1,12 @@
+{
+  "slug": "redimensionar-imagen-800-px",
+  "tool": "redimensionar-imagen",
+  "title": "Redimensionar una imagen a 800 px de ancho",
+  "description": "Cambia el tamaño de una imagen a 800 píxeles de ancho manteniendo la proporción. Perfecta para blogs y correos. Gratis y sin subirla.",
+  "intro": "800 px de ancho es suficiente para que una imagen se vea bien dentro de un artículo o un correo, con un peso pequeño. El alto se calcula solo para no deformarla.",
+  "params": {
+    "width": 800
+  },
+  "sources": [],
+  "status": "READY"
+}

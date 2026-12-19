@@ -1,0 +1,12 @@
+{
+  "slug": "girar-imagen-izquierda",
+  "tool": "girar-imagen",
+  "title": "Girar una imagen 90 grados a la izquierda",
+  "description": "Gira una imagen 90 grados en sentido contrario a las agujas del reloj. Funciona con JPG, PNG y WebP, directamente en tu navegador.",
+  "intro": "Si la foto quedó tumbada hacia el otro lado, gírala a la izquierda. El resultado mantiene el mismo formato que el archivo original.",
+  "params": {
+    "op": "izquierda"
+  },
+  "sources": [],
+  "status": "READY"
+}

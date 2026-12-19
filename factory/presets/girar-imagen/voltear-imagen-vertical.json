@@ -1,0 +1,12 @@
+{
+  "slug": "voltear-imagen-vertical",
+  "tool": "girar-imagen",
+  "title": "Voltear una imagen en vertical",
+  "description": "Invierte una imagen de arriba abajo para crear un reflejo o corregir un escaneo. Funciona con JPG, PNG y WebP sin subir nada.",
+  "intro": "El volteo vertical refleja la imagen de arriba abajo. Se usa para efectos de reflejo o para corregir imágenes guardadas al revés.",
+  "params": {
+    "op": "vertical"
+  },
+  "sources": [],
+  "status": "READY"
+}

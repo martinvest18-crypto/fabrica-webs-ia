@@ -1,0 +1,13 @@
+{
+  "slug": "webp-a-png",
+  "tool": "convertir-imagen",
+  "title": "Convertir WebP a PNG",
+  "description": "Convierte WebP a PNG conservando la transparencia y sin pérdida adicional de calidad. Sin instalar nada y sin subir tus imágenes.",
+  "intro": "Si la imagen WebP tiene fondo transparente, por ejemplo un logotipo, PNG lo conserva. Es la opción adecuada para seguir editándola.",
+  "params": {
+    "from": "webp",
+    "to": "png"
+  },
+  "sources": [],
+  "status": "READY"
+}

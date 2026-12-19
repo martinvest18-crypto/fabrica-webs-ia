@@ -1,0 +1,13 @@
+{
+  "slug": "jpg-a-png",
+  "tool": "convertir-imagen",
+  "title": "Convertir JPG a PNG",
+  "description": "Convierte imágenes JPG a PNG sin pérdida adicional de calidad, directamente en tu navegador. Gratis, rápido y sin subir el archivo.",
+  "intro": "PNG guarda la imagen sin compresión con pérdida, así que es útil si vas a editarla varias veces. El archivo resultante suele pesar más que el JPG original.",
+  "params": {
+    "from": "jpg",
+    "to": "png"
+  },
+  "sources": [],
+  "status": "READY"
+}

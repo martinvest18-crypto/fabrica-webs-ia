@@ -1,0 +1,13 @@
+{
+  "slug": "jpg-a-webp",
+  "tool": "convertir-imagen",
+  "title": "Convertir JPG a WebP",
+  "description": "Convierte fotos JPG a WebP para que tu web cargue más rápido con imágenes más ligeras. Gratis y procesado en tu navegador.",
+  "intro": "WebP suele ocupar bastante menos que JPG con una calidad parecida, por eso se usa mucho en páginas web. Necesitas un navegador que pueda crear WebP, como Chrome, Edge o Firefox.",
+  "params": {
+    "from": "jpg",
+    "to": "webp"
+  },
+  "sources": [],
+  "status": "READY"
+}

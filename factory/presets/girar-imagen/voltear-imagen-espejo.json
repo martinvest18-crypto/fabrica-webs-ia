@@ -1,0 +1,12 @@
+{
+  "slug": "voltear-imagen-espejo",
+  "tool": "girar-imagen",
+  "title": "Voltear una imagen en espejo (horizontal)",
+  "description": "Invierte una imagen de izquierda a derecha como en un espejo, por ejemplo para corregir un selfi. Gratis y en tu navegador.",
+  "intro": "Las cámaras frontales a veces guardan la foto invertida, con los textos al revés. Voltearla en horizontal la deja como la ven los demás.",
+  "params": {
+    "op": "espejo"
+  },
+  "sources": [],
+  "status": "READY"
+}

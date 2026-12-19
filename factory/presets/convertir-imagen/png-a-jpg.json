@@ -1,0 +1,13 @@
+{
+  "slug": "png-a-jpg",
+  "tool": "convertir-imagen",
+  "title": "Convertir PNG a JPG",
+  "description": "Pasa imágenes PNG a JPG para que pesen mucho menos. Las zonas transparentes se rellenan de blanco. Sin subir nada a internet.",
+  "intro": "JPG es el formato más compatible y ligero para fotos. Como JPG no admite transparencia, cualquier zona transparente del PNG se convierte en fondo blanco.",
+  "params": {
+    "from": "png",
+    "to": "jpg"
+  },
+  "sources": [],
+  "status": "READY"
+}

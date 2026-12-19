@@ -1,0 +1,12 @@
+{
+  "slug": "girar-imagen-180-grados",
+  "tool": "girar-imagen",
+  "title": "Girar una imagen 180 grados",
+  "description": "Pon del derecho una foto que salió boca abajo girándola 180 grados. Sin instalar programas y sin subir tu imagen a ningún servidor.",
+  "intro": "Pasa a veces con fotos escaneadas o hechas con el móvil al revés. Un giro de 180 grados la deja del derecho en un momento.",
+  "params": {
+    "op": "180"
+  },
+  "sources": [],
+  "status": "READY"
+}

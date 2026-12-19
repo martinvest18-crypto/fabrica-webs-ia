@@ -1,0 +1,16 @@
+{
+  "id": "convertir-imagen",
+  "category": "imagenes",
+  "title": "Convertir imagen",
+  "needsSource": false,
+  "params": {
+    "from": {
+      "type": "enum",
+      "values": ["jpg", "png", "webp"]
+    },
+    "to": {
+      "type": "enum",
+      "values": ["jpg", "png", "webp"]
+    }
+  }
+}

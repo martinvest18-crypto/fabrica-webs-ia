@@ -32,8 +32,11 @@ describe('el fixture es realista', () => {
   });
 });
 
+const gpsResult = await runTool('metadatos-foto', gpsPhoto, { mode: 'gps' });
+const allResult = await runTool('metadatos-foto', gpsPhoto, { mode: 'all' });
+
 describe('preset quitar-gps-foto (mode: gps)', () => {
-  const r = runTool('metadatos-foto', gpsPhoto, { mode: 'gps' });
+  const r = gpsResult;
   const text = latin1(r.bytes);
 
   it('elimina la ubicación de EXIF y XMP, también de los bytes', () => {
@@ -51,15 +54,14 @@ describe('preset quitar-gps-foto (mode: gps)', () => {
     expect(text).toContain('Comentario de prueba');
   });
 
-  it('es idempotente: la segunda vez ya no hay ubicación', () => {
-    expect(runTool('metadatos-foto', r.bytes, { mode: 'gps' }).summary).toMatch(
-      /no tenía ubicación/,
-    );
+  it('es idempotente: la segunda vez ya no hay ubicación', async () => {
+    const again = await runTool('metadatos-foto', r.bytes, { mode: 'gps' });
+    expect(again.summary).toMatch(/no tenía ubicación/);
   });
 });
 
 describe('preset quitar-metadatos-foto (mode: all)', () => {
-  const r = runTool('metadatos-foto', gpsPhoto, { mode: 'all' });
+  const r = allResult;
   const segs = parseJpeg(r.bytes).segments;
 
   it('quita EXIF, XMP, IPTC y comentarios, y conserva solo la orientación', () => {
@@ -76,15 +78,15 @@ describe('preset quitar-metadatos-foto (mode: all)', () => {
   it('conserva la imagen intacta', () => expect(imageData(r.bytes)).toBe(imageData(gpsPhoto)));
 
   it('da un resultado distinto del preset de GPS', () => {
-    const gps = runTool('metadatos-foto', gpsPhoto, { mode: 'gps' });
+    const gps = gpsResult;
     expect(r.bytes.length).toBeLessThan(gps.bytes.length);
     expect(latin1(r.bytes)).not.toBe(latin1(gps.bytes));
   });
 });
 
 describe('foto sin ubicación', () => {
-  it('lo explica en lugar de fallar', () => {
-    expect(runTool('metadatos-foto', plainPhoto, { mode: 'gps' }).summary).toMatch(
+  it('lo explica en lugar de fallar', async () => {
+    expect((await runTool('metadatos-foto', plainPhoto, { mode: 'gps' })).summary).toMatch(
       /no tenía ubicación/,
     );
   });
@@ -95,9 +97,10 @@ describe('errores claros', () => {
     (b: Uint8Array, mode = 'gps') =>
     () =>
       runTool('metadatos-foto', b, { mode });
-  it('PNG: dice que solo se admite JPEG', () => expect(run(fixture('foto.png'))).toThrow(/es PNG/));
+  it('PNG: dice que solo se admite JPEG', () =>
+    expect(run(fixture('foto.png'))).rejects.toThrow(/es PNG/));
   it('archivo truncado', () =>
-    expect(run(fixture('foto-truncada.jpg'))).toThrow(/dañado o incompleto/));
-  it('archivo vacío', () => expect(run(new Uint8Array())).toThrow(/vacío/));
-  it('modo no válido', () => expect(run(gpsPhoto, 'otro')).toThrow(ToolError));
+    expect(run(fixture('foto-truncada.jpg'))).rejects.toThrow(/dañado o incompleto/));
+  it('archivo vacío', () => expect(run(new Uint8Array())).rejects.toThrow(/vacío/));
+  it('modo no válido', () => expect(run(gpsPhoto, 'otro')).rejects.toThrow(ToolError));
 });

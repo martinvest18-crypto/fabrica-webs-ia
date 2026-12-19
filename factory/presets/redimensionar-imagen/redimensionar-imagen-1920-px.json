@@ -1,0 +1,12 @@
+{
+  "slug": "redimensionar-imagen-1920-px",
+  "tool": "redimensionar-imagen",
+  "title": "Redimensionar una imagen a 1920 px de ancho",
+  "description": "Ajusta fotos grandes a 1920 píxeles de ancho conservando la proporción, ideal para pantallas grandes y fondos de escritorio. Sin subir nada.",
+  "intro": "Los móviles y cámaras actuales hacen fotos de 4000 px o más. Bajarlas a 1920 px de ancho mantiene mucha nitidez en pantalla y reduce mucho el peso.",
+  "params": {
+    "width": 1920
+  },
+  "sources": [],
+  "status": "READY"
+}

@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { validateOpenCategories } from '../src/categories.ts';
 import {
   createPreset,
+  createPresets,
   createSource,
   createTool,
   loadFactory,
@@ -158,5 +159,55 @@ describe('fuentes y publicación', () => {
     expect(validateOpenCategories(['imagenes', 'pdf'])).toEqual([]);
     expect(validateOpenCategories(['imagenes', 'texto'])[0]).toMatch(/Orden/);
     expect(validateOpenCategories(['inventada'])[0]).toMatch(/desconocida/);
+  });
+});
+
+describe('creación de presets por lotes', () => {
+  const base = {
+    tool: tool.id,
+    description:
+      'Prepara tu foto para el DNI con la medida correcta, directamente en tu navegador.',
+    intro: 'Sube tu foto y la recortamos.',
+    status: 'READY' as const,
+  };
+  const prepare = () => {
+    const toolFile = createTool(root, tool);
+    const t = JSON.parse(readFileSync(toolFile, 'utf8'));
+    writeFileSync(
+      toolFile,
+      JSON.stringify({ ...t, params: { widthMm: { type: 'number', min: 10, max: 100 } } }),
+    );
+  };
+
+  it('crea todo el lote si es válido', () => {
+    prepare();
+    createPresets(root, [
+      { ...base, slug: 'a', title: 'Foto de 26 mm de ancho', params: { widthMm: 26 } },
+      {
+        ...base,
+        slug: 'b',
+        title: 'Foto de 35 mm de ancho',
+        params: { widthMm: 35 },
+        description: `${base.description} B`,
+      },
+    ]);
+    expect(publishablePresets(loadFactory(root))).toHaveLength(2);
+  });
+
+  it('no escribe nada si un preset del lote es una copia de otro', () => {
+    prepare();
+    expect(() =>
+      createPresets(root, [
+        { ...base, slug: 'a', title: 'Foto de 26 mm de ancho', params: { widthMm: 26 } },
+        {
+          ...base,
+          slug: 'b',
+          title: 'Otra foto',
+          params: { widthMm: 26 },
+          description: `${base.description} B`,
+        },
+      ]),
+    ).toThrow(/página clonada/);
+    expect(loadFactory(root).presets).toEqual([]);
   });
 });

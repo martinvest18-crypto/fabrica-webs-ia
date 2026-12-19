@@ -1,0 +1,13 @@
+{
+  "slug": "recortar-imagen-cuadrada",
+  "tool": "recortar-imagen",
+  "title": "Recortar una imagen en cuadrado (1:1)",
+  "description": "Recorta cualquier foto en formato cuadrado 1:1 desde el centro, lista para fotos de perfil y miniaturas. Gratis y en tu navegador.",
+  "intro": "El recorte cuadrado se usa mucho para avatares y catálogos. Se conserva la parte central de la imagen y se quitan los bordes que sobran.",
+  "params": {
+    "ratioW": 1,
+    "ratioH": 1
+  },
+  "sources": [],
+  "status": "READY"
+}

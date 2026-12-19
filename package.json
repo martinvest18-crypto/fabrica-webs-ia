@@ -18,11 +18,15 @@
     "new:tool": "node packages/factory/src/cli.ts tool",
     "new:preset": "node packages/factory/src/cli.ts preset",
     "new:source": "node packages/factory/src/cli.ts source",
-    "sources:verify": "node scripts/verify-sources.ts"
+    "sources:verify": "node scripts/verify-sources.ts",
+    "new:presets": "node packages/factory/src/cli.ts presets"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "@types/node": "26.6.12",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-playwright": "5.1.2",
+    "playwright": "1.66.1",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   }

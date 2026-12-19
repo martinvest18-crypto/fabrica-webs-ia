@@ -1,0 +1,12 @@
+{
+  "slug": "comprimir-imagen-1-mb",
+  "tool": "comprimir-imagen",
+  "title": "Comprimir una imagen a 1 MB",
+  "description": "Reduce el peso de una imagen a menos de 1 MB conservando su resolución siempre que sea posible. Sin registro y sin subir tu archivo.",
+  "intro": "Muchas webs y aplicaciones limitan las imágenes a 1 MB. Con ese margen casi siempre se mantiene el tamaño original en píxeles y solo se ajusta la compresión.",
+  "params": {
+    "targetKB": 1000
+  },
+  "sources": [],
+  "status": "READY"
+}
