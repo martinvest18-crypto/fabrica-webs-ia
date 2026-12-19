@@ -1,0 +1,13 @@
+{
+  "slug": "recortar-imagen-9-16",
+  "tool": "recortar-imagen",
+  "title": "Recortar una imagen en vertical 9:16",
+  "description": "Recorta fotos en vertical 9:16 para verlas a pantalla completa en el móvil. Recorte centrado, sin instalar nada ni subir archivos.",
+  "intro": "El formato vertical 9:16 ocupa toda la pantalla de un móvil en vertical. La herramienta conserva la franja central de la foto.",
+  "params": {
+    "ratioW": 9,
+    "ratioH": 16
+  },
+  "sources": [],
+  "status": "READY"
+}

@@ -1,0 +1,13 @@
+{
+  "slug": "recortar-imagen-16-9",
+  "tool": "recortar-imagen",
+  "title": "Recortar una imagen en formato 16:9",
+  "description": "Recorta una imagen a proporción panorámica 16:9 para vídeos, presentaciones y portadas. Recorte desde el centro, gratis y privado.",
+  "intro": "16:9 es la proporción de la mayoría de pantallas y vídeos. Recortar la foto así evita franjas negras al usarla en un vídeo o en una diapositiva panorámica.",
+  "params": {
+    "ratioW": 16,
+    "ratioH": 9
+  },
+  "sources": [],
+  "status": "READY"
+}

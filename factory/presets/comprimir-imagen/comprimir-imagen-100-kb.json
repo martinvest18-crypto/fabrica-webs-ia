@@ -1,0 +1,12 @@
+{
+  "slug": "comprimir-imagen-100-kb",
+  "tool": "comprimir-imagen",
+  "title": "Comprimir una imagen a 100 KB",
+  "description": "Comprime fotos JPG, PNG o WebP por debajo de 100 KB con la mejor calidad posible. Funciona en tu navegador, sin subir nada.",
+  "intro": "100 KB es un límite habitual para fotos de perfil, solicitudes y trámites online. La calidad se ajusta automáticamente hasta quedar justo por debajo, sin que tengas que probar a mano.",
+  "params": {
+    "targetKB": 100
+  },
+  "sources": [],
+  "status": "READY"
+}

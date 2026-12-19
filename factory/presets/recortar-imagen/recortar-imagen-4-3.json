@@ -1,0 +1,13 @@
+{
+  "slug": "recortar-imagen-4-3",
+  "tool": "recortar-imagen",
+  "title": "Recortar una imagen en formato 4:3",
+  "description": "Recorta fotos a proporción 4:3, el formato clásico de cámaras compactas y presentaciones. Recorte centrado, sin subir la imagen.",
+  "intro": "4:3 es la proporción de muchas cámaras y de las diapositivas tradicionales. Sirve para que varias fotos queden iguales en un documento.",
+  "params": {
+    "ratioW": 4,
+    "ratioH": 3
+  },
+  "sources": [],
+  "status": "READY"
+}

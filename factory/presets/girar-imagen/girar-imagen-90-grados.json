@@ -1,0 +1,12 @@
+{
+  "slug": "girar-imagen-90-grados",
+  "tool": "girar-imagen",
+  "title": "Girar una imagen 90 grados a la derecha",
+  "description": "Gira una foto 90 grados en el sentido de las agujas del reloj y descárgala ya corregida. Gratis, rápido y sin subirla a internet.",
+  "intro": "Útil cuando una foto aparece tumbada. La imagen se gira de verdad, así que se verá bien en cualquier programa, no solo en tu móvil.",
+  "params": {
+    "op": "derecha"
+  },
+  "sources": [],
+  "status": "READY"
+}

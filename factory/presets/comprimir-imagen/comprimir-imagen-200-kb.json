@@ -1,0 +1,12 @@
+{
+  "slug": "comprimir-imagen-200-kb",
+  "tool": "comprimir-imagen",
+  "title": "Comprimir una imagen a 200 KB",
+  "description": "Reduce una imagen a menos de 200 KB para adjuntarla en correos, webs o plataformas con límite de tamaño. Rápido, gratis y privado.",
+  "intro": "Con 200 KB una foto suele conservar buena nitidez en pantalla. La herramienta prueba distintas calidades y se queda con la mejor que cabe en ese peso.",
+  "params": {
+    "targetKB": 200
+  },
+  "sources": [],
+  "status": "READY"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "redimensionar-imagen-1280-px",
+  "tool": "redimensionar-imagen",
+  "title": "Redimensionar una imagen a 1280 px de ancho",
+  "description": "Reduce una imagen a 1280 píxeles de ancho sin deformarla, un tamaño cómodo para presentaciones y webs. Todo en tu navegador.",
+  "intro": "1280 px de ancho llena bien la pantalla de la mayoría de portátiles sin pesar tanto como una foto original. Si tu imagen ya es más pequeña, no se agranda.",
+  "params": {
+    "width": 1280
+  },
+  "sources": [],
+  "status": "READY"
+}

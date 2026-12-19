@@ -1,0 +1,13 @@
+{
+  "slug": "webp-a-jpg",
+  "tool": "convertir-imagen",
+  "title": "Convertir WebP a JPG",
+  "description": "Convierte imágenes WebP descargadas de webs a JPG, el formato que abre cualquier programa o móvil. Gratis y en tu navegador.",
+  "intro": "Muchas webs sirven sus imágenes en WebP, un formato que algunos programas antiguos no abren. Pasarlas a JPG las hace compatibles con casi todo.",
+  "params": {
+    "from": "webp",
+    "to": "jpg"
+  },
+  "sources": [],
+  "status": "READY"
+}

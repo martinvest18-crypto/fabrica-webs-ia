@@ -1,0 +1,13 @@
+{
+  "slug": "png-a-webp",
+  "tool": "convertir-imagen",
+  "title": "Convertir PNG a WebP",
+  "description": "Convierte PNG a WebP manteniendo la transparencia y reduciendo el peso para usar tus imágenes en una web. Sin subir archivos.",
+  "intro": "WebP admite transparencia igual que PNG, pero con archivos mucho más pequeños. Es una buena opción para iconos, logotipos y capturas en una web.",
+  "params": {
+    "from": "png",
+    "to": "webp"
+  },
+  "sources": [],
+  "status": "READY"
+}

@@ -1,0 +1,12 @@
+{
+  "slug": "comprimir-imagen-500-kb",
+  "tool": "comprimir-imagen",
+  "title": "Comprimir una imagen a 500 KB",
+  "description": "Comprime fotos grandes del móvil o de la cámara a menos de 500 KB sin perder apenas calidad visible. Todo ocurre en tu dispositivo.",
+  "intro": "Las fotos del móvil pueden pesar varios megas. Bajarlas a 500 KB las hace mucho más fáciles de enviar y subir, con un aspecto casi idéntico.",
+  "params": {
+    "targetKB": 500
+  },
+  "sources": [],
+  "status": "READY"
+}
