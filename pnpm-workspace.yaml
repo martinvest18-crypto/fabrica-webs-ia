@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+
+# sharp/libvips es LGPL (CLAUDE.md §6). No lo necesitamos: las imágenes se procesan en el navegador.
+overrides:
+  sharp: "-"

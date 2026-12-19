@@ -1,0 +1,5 @@
+{
+  "name": "@fabrica/factory",
+  "private": true,
+  "type": "module"
+}
