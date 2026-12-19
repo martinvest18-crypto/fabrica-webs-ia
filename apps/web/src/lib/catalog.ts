@@ -1,22 +1,21 @@
 /** Datos de la web, leídos de factory/ en el build. Solo se publican presets READY y sin errores. */
 
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import {
-  CATEGORIES,
+  indexablePaths as allPaths,
   findRoot,
   loadFactory,
+  loadSite,
   type PresetFile,
+  presetPath as pathOf,
   publishablePresets,
+  publishedCategories,
   type ToolFile,
 } from '@fabrica/factory';
 
 const root = findRoot(process.cwd());
 const factory = loadFactory(root);
 
-export const site: { siteUrl: string; siteName: string } = JSON.parse(
-  readFileSync(join(root, 'factory', 'site.json'), 'utf8'),
-);
+export const site = loadSite(root);
 export const presets: PresetFile[] = publishablePresets(factory);
 
 export function toolOf(p: PresetFile): ToolFile {
@@ -25,12 +24,10 @@ export function toolOf(p: PresetFile): ToolFile {
   return tool;
 }
 
-export const categories = CATEGORIES.filter((c) =>
-  presets.some((p) => toolOf(p).category === c.id),
-);
+export const categories = publishedCategories(factory);
 export const presetsIn = (category: string) =>
   presets.filter((p) => toolOf(p).category === category);
-export const presetPath = (p: PresetFile) => `/${toolOf(p).category}/${p.slug}/`;
+export const presetPath = (p: PresetFile) => pathOf(factory, p);
 export const categoryPath = (id: string) => `/${id}/`;
 
 /** Herramientas de una categoría con sus presets publicados, en orden de factory/tools. */
@@ -56,6 +53,4 @@ export function truncate(text: string, max: number): string {
 }
 
 /** Todas las páginas indexables (las mismas que van al sitemap). */
-export function indexablePaths(): string[] {
-  return ['/', ...categories.map((c) => categoryPath(c.id)), ...presets.map(presetPath)];
-}
+export const indexablePaths = () => allPaths(factory);

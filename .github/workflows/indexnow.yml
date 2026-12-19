@@ -1,0 +1,33 @@
+name: IndexNow
+
+# Tras cada merge a main: espera a que Cloudflare Pages publique ese commit y avisa a IndexNow
+# de las páginas cambiadas. Desactivado hasta que el usuario lo apruebe (variable INDEXNOW_ENABLED=true).
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: vars.INDEXNOW_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - name: Esperar al despliegue de este commit
+        run: |
+          SITE=$(node -e "console.log(require('./factory/site.json').siteUrl)")
+          for i in $(seq 1 60); do
+            LIVE=$(curl -fsS "$SITE/version.txt" 2>/dev/null | tr -d '[:space:]' || true)
+            if [ "$LIVE" = "$GITHUB_SHA" ]; then echo "Publicado: $GITHUB_SHA"; exit 0; fi
+            sleep 15
+          done
+          echo "El despliegue no apareció en 15 minutos"; exit 1
+      - run: node scripts/indexnow.ts HEAD~1

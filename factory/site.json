@@ -1,5 +1,10 @@
 {
   "siteUrl": "https://fabrica-webs-ia.pages.dev",
   "siteName": "Herramientas online gratis",
-  "note": "siteUrl provisional: se confirma al crear el proyecto en Cloudflare Pages (F4)."
+  "indexNow": {
+    "key": "aff11dd9453b80e671dd097ad5470c9d",
+    "endpoint": "https://api.indexnow.org/indexnow"
+  },
+  "googleSiteVerification": "",
+  "note": "siteUrl provisional hasta crear el proyecto en Cloudflare Pages (F4). La clave de IndexNow es pública por diseño (se publica en /<clave>.txt)."
 }
