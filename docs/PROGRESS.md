@@ -11,18 +11,17 @@
 - F1: test de cero scripts publicitarios/externos con `MONETIZATION_ENABLED=false` + control positivo.
 - F1: generadores `pnpm new:tool` / `pnpm new:preset` (rechazan duplicados y categorías no abiertas).
 - F1: CI en `.github/workflows/ci.yml` (pnpm check en cada PR).
+- `main` protegida (ruleset "Proteger main"): solo PR + CI `check` en verde, sin force-push ni borrado.
 - sharp excluido (libvips es LGPL); Astro sin optimización de imágenes en build.
 
 ## Siguiente paso exacto
-1. Ver la CI en verde en el PR de `f1-base` y hacer merge (el usuario).
-2. Activar protección de `main` (solo PR + CI verde) — pendiente de OK.
-3. Empezar F2: esquema de preset, motor de herramienta, registro de fuentes.
+1. El usuario hace merge del PR #1 (CI en verde).
+2. Empezar F2: esquema de preset, motor de herramienta, registro de fuentes.
 
 ## Bloqueos
 - Ninguno.
 
 ## Decisiones pendientes (del usuario)
-- OK para activar la protección de `main` en GitHub (ajuste del repo).
 - Licencias de dependencias de build: ISC×13, BlueOak×3, CC0×1 (permisivas) y MPL-2.0×2 (lightningcss, copyleft débil). ¿Se aceptan?
 
 ## Decisiones tomadas
