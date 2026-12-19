@@ -16,7 +16,9 @@
     "dev": "pnpm --filter web dev",
     "licenses": "node scripts/licenses.ts",
     "new:tool": "node packages/factory/src/cli.ts tool",
-    "new:preset": "node packages/factory/src/cli.ts preset"
+    "new:preset": "node packages/factory/src/cli.ts preset",
+    "new:source": "node packages/factory/src/cli.ts source",
+    "sources:verify": "node scripts/verify-sources.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",

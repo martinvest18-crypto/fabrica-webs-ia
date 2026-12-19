@@ -1,0 +1,76 @@
+---
+import { CATEGORIES, type PresetFile } from '@fabrica/factory';
+import ToolRunner from '../../../components/ToolRunner.astro';
+import Base from '../../../layouts/Base.astro';
+import { categoryPath, presetPath, presets, site, toolOf } from '../../../lib/catalog.ts';
+
+export function getStaticPaths() {
+  return presets.map((p) => ({
+    params: { categoria: toolOf(p).category, slug: p.slug },
+    props: { preset: p },
+  }));
+}
+const { preset } = Astro.props as { preset: PresetFile };
+const tool = toolOf(preset);
+const category = CATEGORIES.find((c) => c.id === tool.category);
+const related = presets.filter(
+  (p) => p.slug !== preset.slug && toolOf(p).category === tool.category,
+);
+const abs = (path: string) => new URL(path, site.siteUrl).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: preset.title,
+    description: preset.description,
+    url: abs(presetPath(preset)),
+    inLanguage: 'es',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Cualquiera (funciona en el navegador)',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: abs('/') },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: category?.name,
+        item: abs(categoryPath(tool.category)),
+      },
+      { '@type': 'ListItem', position: 3, name: preset.title, item: abs(presetPath(preset)) },
+    ],
+  },
+];
+---
+
+<Base title={preset.title} description={preset.description} jsonLd={jsonLd}>
+  <nav aria-label="Migas de pan">
+    <a href="/">Inicio</a> › <a href={categoryPath(tool.category)}>{category?.name}</a>
+  </nav>
+  <h1>{preset.title}</h1>
+  <p>{preset.intro}</p>
+  <ToolRunner tool={tool.id} params={preset.params} />
+  <h2>Cómo funciona</h2>
+  <ol>
+    <li>Elige el archivo desde tu dispositivo.</li>
+    <li>Se procesa al momento dentro de tu navegador.</li>
+    <li>Descarga el resultado. Tu archivo nunca se sube a ningún servidor.</li>
+  </ol>
+  {
+    related.length > 0 && (
+      <section>
+        <h2>Otras herramientas de {category?.name.toLowerCase()}</h2>
+        <ul>
+          {related.map((p) => (
+            <li>
+              <a href={presetPath(p)}>{p.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>

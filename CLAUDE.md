@@ -27,7 +27,9 @@ Lee primero `docs/PROGRESS.md`. Plan completo en `docs/ROADMAP.md`; ideas en `do
 - No inventar volúmenes de búsqueda: solo datos reales de Search Console.
 
 ## 6. Licencias
-- Permitidas: MIT, Apache-2.0, BSD. GPL/LGPL/AGPL solo con OK del usuario.
+- Permitidas: MIT, Apache-2.0, BSD, 0BSD, ISC, BlueOak-1.0.0, CC0-1.0.
+- MPL-2.0: solo si la librería se usa sin modificar sus archivos (sin parches ni copias editadas).
+- GPL/LGPL/AGPL: bloqueadas salvo OK del usuario caso por caso (`factory/licenses-allow.json`). Cualquier otra licencia: bloqueada hasta revisarla.
 - Sin marcas ajenas en nombres/logos. Sin generadores de capturas falsas (chats, recibos, perfiles).
 
 ## 7. Ahorro de tokens

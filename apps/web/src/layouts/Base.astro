@@ -1,9 +1,15 @@
 ---
+import { site } from '../lib/catalog.ts';
+
 interface Props {
   title: string;
   description: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
 }
-const { title, description } = Astro.props;
+const { title, description, noindex = false, jsonLd = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${site.siteName}`;
 ---
 
 <!doctype html>
@@ -11,12 +17,33 @@ const { title, description } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={site.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
+    <style is:global>
+      :root { font-family: system-ui, sans-serif; line-height: 1.55; color: #1b1b1f; background: #fafafa; }
+      body { margin: 0; }
+      header, main, footer { max-width: 46rem; margin: 0 auto; padding: 1rem; }
+      header a { font-weight: 700; text-decoration: none; color: inherit; }
+      a { color: #0b57d0; }
+      footer { color: #555; font-size: 0.9rem; }
+      .card { background: #fff; border: 1px solid #ddd; border-radius: 0.75rem; padding: 1rem; }
+    </style>
   </head>
   <body>
+    <header><a href="/">{site.siteName}</a></header>
     <main>
       <slot />
     </main>
+    <footer>
+      Todas las herramientas funcionan en tu navegador: tus archivos nunca se suben a ningún servidor.
+    </footer>
   </body>
 </html>

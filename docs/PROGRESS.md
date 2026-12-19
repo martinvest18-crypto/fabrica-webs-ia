@@ -1,30 +1,33 @@
 # PROGRESS
 
-**Fase actual:** 1 — Base anti-fallos (en PR, rama `f1-base`)
+**Fase actual:** 2 — Motor, fuentes y SEO técnico (en PR, rama `f2-motor`)
 **Última actualización:** 2026-12-20
 
 ## Hecho
-- F0 ✅: Node 26 · Git · pnpm 12.30.1 · GitHub CLI 2.108.0 (sesión: martinvest18-crypto) · cuenta Cloudflare.
-- F0 ✅: repo público https://github.com/martinvest18-crypto/fabrica-webs-ia, docs en `main`.
-- F1: monorepo pnpm (`apps/web` Astro 7 estático, `packages/factory`), TypeScript 6 estricto, Biome.
-- F1: `pnpm check` = lint · tipos ts · tipos astro · factory · build · tests · licencias (verde en local).
-- F1: test de cero scripts publicitarios/externos con `MONETIZATION_ENABLED=false` + control positivo.
-- F1: generadores `pnpm new:tool` / `pnpm new:preset` (rechazan duplicados y categorías no abiertas).
-- F1: CI en `.github/workflows/ci.yml` (pnpm check en cada PR).
-- `main` protegida (ruleset "Proteger main"): solo PR + CI `check` en verde, sin force-push ni borrado.
-- sharp excluido (libvips es LGPL); Astro sin optimización de imágenes en build.
+- F0 ✅: Node 26 · Git · pnpm 12.30.1 · GitHub CLI 2.108.0 · cuentas GitHub y Cloudflare · repo público.
+- F1 ✅ (PR #1): monorepo pnpm + Astro 7 + TS 6, `pnpm check` (7 pasos), CI, generadores, test sin anuncios.
+- F1 ✅: `main` protegida (solo PR + CI `check` en verde). sharp excluido (LGPL).
+- Licencias: permitidas MIT/Apache/BSD/ISC/BlueOak/CC0; MPL-2.0 solo sin modificar; GPL/LGPL/AGPL caso por caso.
+- F2: esquema de herramienta (`params`, `needsSource`), preset (título, descripción, intro, params, fuentes) y fuente.
+- F2: `pnpm new:source` + `pnpm sources:verify` (comprueba en la web que el extracto literal sigue ahí).
+- F2: sin fuente → no publicable; READY inválido → `pnpm check` en rojo y fuera del build.
+- F2: motor `packages/tools` (función pura) + Web Worker genérico + `ToolRunner` común.
+- F2: herramienta `metadatos-foto` con 2 presets (quitar GPS / quitar todo); tests con JPEG reales.
+- F2: SEO: canonical, sitemap.xml, robots.txt, JSON-LD, migas, enlaces internos, 404 noindex; tests sobre el build.
 
 ## Siguiente paso exacto
-1. El usuario hace merge del PR #1 (CI en verde).
-2. Empezar F2: esquema de preset, motor de herramienta, registro de fuentes.
+1. Merge del PR de `f2-motor` con la CI en verde.
+2. F3: elegir el lote base de Imágenes del catálogo (empezar por los que no necesitan fuente).
 
 ## Bloqueos
 - Ninguno.
 
 ## Decisiones pendientes (del usuario)
-- Licencias de dependencias de build: ISC×13, BlueOak×3, CC0×1 (permisivas) y MPL-2.0×2 (lightningcss, copyleft débil). ¿Se aceptan?
+- `siteUrl` provisional `https://fabrica-webs-ia.pages.dev` (factory/site.json): se confirma en F4.
 
 ## Decisiones tomadas
 - Commits con el email actual de Git.
 - Repo `fabrica-webs-ia`, público. Datos del dashboard (F5) en otro repo privado.
 - TypeScript 6 (no 7) por compatibilidad con @astrojs/check.
+- URLs: `/<categoría>/<preset>/`. De momento la herramienta de metadatos solo admite JPEG.
+- Fixtures: imagen codificada por `sips`, metadatos por script propio, comprobados con ImageIO de macOS.

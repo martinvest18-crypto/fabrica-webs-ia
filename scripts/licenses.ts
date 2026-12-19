@@ -1,29 +1,15 @@
 /**
- * Licencias de todas las dependencias (CLAUDE.md §6).
- * - MIT, Apache-2.0, BSD-*: permitidas.
- * - GPL, LGPL, AGPL: error salvo que el paquete esté en factory/licenses-allow.json (OK del usuario).
- * - Otras: aviso, para revisarlas.
+ * Comprueba las licencias de todas las dependencias (reglas en scripts/license-rules.ts).
+ * Copyleft solo pasa si el usuario lo aprobó en factory/licenses-allow.json.
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { type Approval, classify, isPatched } from './license-rules.ts';
 
-const ALLOWED = /^(MIT|Apache-2\.0|BSD-[23]-Clause|0BSD|BSD)$/i;
-const COPYLEFT = /(^|[^A-Z])(A|L)?GPL/i;
-
-export function licenseOk(expr: string): 'ok' | 'copyleft' | 'other' {
-  const alternatives = expr.replace(/[()]/g, '').split(/\s+OR\s+/i);
-  const verdicts = alternatives.map((alt) => {
-    const parts = alt.split(/\s+AND\s+/i).map((p) => p.trim());
-    if (parts.every((p) => ALLOWED.test(p))) return 'ok';
-    if (parts.some((p) => COPYLEFT.test(p))) return 'copyleft';
-    return 'other';
-  });
-  if (verdicts.includes('ok')) return 'ok';
-  return verdicts.includes('other') ? 'other' : 'copyleft';
-}
-
-const allowFile = 'factory/licenses-allow.json';
-const allow: string[] = existsSync(allowFile) ? JSON.parse(readFileSync(allowFile, 'utf8')) : [];
+const read = (f: string) => (existsSync(f) ? readFileSync(f, 'utf8') : '');
+const approvals: Approval[] = JSON.parse(read('factory/licenses-allow.json') || '[]');
+const configText = read('pnpm-workspace.yaml') + read('package.json');
+const patchFiles = existsSync('patches') ? readdirSync('patches') : [];
 
 const r = spawnSync('pnpm', ['licenses', 'list', '--json', '-r'], {
   encoding: 'utf8',
@@ -35,20 +21,26 @@ if (r.status !== 0) {
 }
 const byLicense = JSON.parse(r.stdout) as Record<string, { name: string }[]>;
 const errors: string[] = [];
-const warnings = new Map<string, number>();
+const mpl: string[] = [];
 let total = 0;
 for (const [license, pkgs] of Object.entries(byLicense)) {
   total += pkgs.length;
-  const v = licenseOk(license);
-  if (v === 'copyleft') {
-    for (const p of pkgs) if (!allow.includes(p.name)) errors.push(`${p.name} (${license})`);
-  } else if (v === 'other') {
-    warnings.set(license, pkgs.length);
+  const verdict = classify(license);
+  for (const { name } of pkgs) {
+    if (verdict === 'mpl') {
+      if (isPatched(name, configText, patchFiles))
+        errors.push(`${name} (${license}): MPL modificada, no permitida`);
+      else mpl.push(name);
+    } else if (verdict === 'copyleft') {
+      if (!approvals.some((a) => a.name === name))
+        errors.push(`${name} (${license}): copyleft sin OK del usuario`);
+    } else if (verdict === 'unknown') {
+      errors.push(`${name} (${license}): licencia sin revisar`);
+    }
   }
 }
-const warnText = [...warnings].map(([l, n]) => `${l}×${n}`).join(', ');
-console.log(`${total} paquetes revisados${warnText ? ` · a revisar: ${warnText}` : ''}`);
+console.log(`${total} paquetes revisados · MPL sin modificar: ${mpl.length}`);
 if (errors.length) {
-  console.error(`Licencias copyleft sin OK del usuario:\n  ${errors.join('\n  ')}`);
+  console.error(`Licencias bloqueadas:\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }

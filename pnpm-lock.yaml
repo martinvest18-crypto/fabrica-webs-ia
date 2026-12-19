@@ -203,6 +203,12 @@ importers:
 
   apps/web:
     dependencies:
+      '@fabrica/factory':
+        specifier: workspace:*
+        version: link:../../packages/factory
+      '@fabrica/tools':
+        specifier: workspace:*
+        version: link:../../packages/tools
       astro:
         specifier: 7.5.2
         version: 7.5.2(@types/node@26.6.12)(yaml@2.9.1)
@@ -215,6 +221,12 @@ importers:
         version: 6.0.3
 
   packages/factory: {}
+
+  packages/tools:
+    dependencies:
+      '@fabrica/factory':
+        specifier: workspace:*
+        version: link:../factory
 
 packages:
 

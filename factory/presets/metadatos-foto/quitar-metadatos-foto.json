@@ -1,0 +1,12 @@
+{
+  "slug": "quitar-metadatos-foto",
+  "tool": "metadatos-foto",
+  "title": "Quitar todos los metadatos de una foto",
+  "description": "Borra todos los metadatos EXIF, XMP y comentarios de una foto JPEG: cámara, fecha y ubicación. Sin subir la foto a ningún servidor.",
+  "intro": "Además de la ubicación, una foto puede guardar el modelo de cámara, la fecha, el programa de edición y comentarios. Esta herramienta lo quita todo y solo conserva la orientación para que la foto no aparezca girada.",
+  "params": {
+    "mode": "all"
+  },
+  "sources": [],
+  "status": "READY"
+}

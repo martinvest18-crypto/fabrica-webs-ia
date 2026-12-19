@@ -7,6 +7,8 @@
     "build": "astro build"
   },
   "dependencies": {
+    "@fabrica/factory": "workspace:*",
+    "@fabrica/tools": "workspace:*",
     "astro": "7.5.2"
   },
   "devDependencies": {
