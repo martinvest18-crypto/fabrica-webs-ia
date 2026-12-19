@@ -1,5 +1,8 @@
 {
   "name": "@fabrica/factory",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
 }

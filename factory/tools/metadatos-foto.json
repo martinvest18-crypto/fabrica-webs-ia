@@ -1,0 +1,12 @@
+{
+  "id": "metadatos-foto",
+  "category": "imagenes",
+  "title": "Quitar metadatos de fotos",
+  "needsSource": false,
+  "params": {
+    "mode": {
+      "type": "enum",
+      "values": ["gps", "all"]
+    }
+  }
+}

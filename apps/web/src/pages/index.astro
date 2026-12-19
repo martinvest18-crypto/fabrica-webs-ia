@@ -1,12 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
+import { categories, categoryPath, presetPath, presetsIn, site } from '../lib/catalog.ts';
 ---
 
 <Base
-  title="Herramientas online gratis"
-  description="Herramientas gratuitas que funcionan en tu navegador. Tus archivos nunca salen de tu dispositivo."
+  title={site.siteName}
+  description="Herramientas gratuitas que funcionan en tu navegador: imágenes y más. Tus archivos nunca salen de tu dispositivo."
 >
-  <h1>Herramientas online gratis</h1>
+  <h1>{site.siteName}</h1>
   <p>Todo se procesa en tu navegador: tus archivos nunca se suben a ningún sitio.</p>
-  <p>Próximamente: herramientas de imágenes.</p>
+  {
+    categories.map((c) => (
+      <section>
+        <h2>
+          <a href={categoryPath(c.id)}>{c.name}</a>
+        </h2>
+        <ul>
+          {presetsIn(c.id).map((p) => (
+            <li>
+              <a href={presetPath(p)}>{p.title}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
 </Base>

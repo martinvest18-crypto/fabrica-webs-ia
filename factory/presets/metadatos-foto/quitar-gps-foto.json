@@ -1,0 +1,12 @@
+{
+  "slug": "quitar-gps-foto",
+  "tool": "metadatos-foto",
+  "title": "Quitar la ubicación GPS de una foto",
+  "description": "Elimina la ubicación GPS de tus fotos JPEG antes de compartirlas. Gratis y sin subir la foto: se procesa en tu navegador.",
+  "intro": "Las fotos hechas con el móvil suelen guardar las coordenadas exactas de dónde se tomaron. Esta herramienta borra solo la ubicación y deja intactos la imagen, la fecha y los datos de la cámara.",
+  "params": {
+    "mode": "gps"
+  },
+  "sources": [],
+  "status": "READY"
+}

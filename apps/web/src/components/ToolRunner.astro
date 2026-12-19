@@ -1,0 +1,32 @@
+---
+import { TOOLS } from '@fabrica/tools';
+
+interface Props {
+  tool: string;
+  params: Record<string, unknown>;
+}
+const { tool, params } = Astro.props;
+const def = TOOLS[tool];
+if (!def) throw new Error(`Herramienta sin implementación: ${tool}`);
+---
+
+<div class="card runner" data-tool-runner data-tool={tool} data-params={JSON.stringify(params)}>
+  <label>
+    <strong>{def.inputLabel}</strong><br />
+    <input type="file" accept={def.accept} data-input />
+  </label>
+  <p role="status" aria-live="polite" data-status></p>
+  <a data-download hidden>Descargar resultado</a>
+</div>
+
+<style>
+  .runner input { margin: 0.5rem 0; }
+  .runner [data-download] { display: inline-block; padding: 0.6rem 1rem; border-radius: 0.5rem; background: #0b57d0; color: #fff; text-decoration: none; }
+  .runner [data-download][hidden] { display: none; }
+  .runner .error { color: #b3261e; }
+</style>
+
+<script>
+  import { mountRunners } from '../scripts/runner.ts';
+  mountRunners();
+</script>

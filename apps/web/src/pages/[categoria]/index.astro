@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categories, presetPath, presetsIn } from '../../lib/catalog.ts';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { categoria: c.id }, props: { category: c } }));
+}
+const { category } = Astro.props;
+const list = presetsIn(category.id);
+---
+
+<Base
+  title={`Herramientas de ${category.name.toLowerCase()} gratis`}
+  description={`Herramientas de ${category.name.toLowerCase()} gratuitas que funcionan en tu navegador, sin subir tus archivos: ${list.map((p) => p.title.toLowerCase()).join(', ')}.`.slice(0, 160)}
+>
+  <h1>Herramientas de {category.name.toLowerCase()}</h1>
+  <ul>
+    {
+      list.map((p) => (
+        <li>
+          <a href={presetPath(p)}>{p.title}</a>: {p.description}
+        </li>
+      ))
+    }
+  </ul>
+</Base>
