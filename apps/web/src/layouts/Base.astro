@@ -26,6 +26,7 @@ const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${site.siteNa
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    {site.googleSiteVerification && <meta name="google-site-verification" content={site.googleSiteVerification} />}
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data)} />)}
     <style is:global>
       :root { font-family: system-ui, sans-serif; line-height: 1.55; color: #1b1b1f; background: #fafafa; }
@@ -44,6 +45,7 @@ const fullTitle = Astro.url.pathname === '/' ? title : `${title} | ${site.siteNa
     </main>
     <footer>
       Todas las herramientas funcionan en tu navegador: tus archivos nunca se suben a ningún servidor.
+      · <a href="/privacidad/">Privacidad</a>
     </footer>
   </body>
 </html>

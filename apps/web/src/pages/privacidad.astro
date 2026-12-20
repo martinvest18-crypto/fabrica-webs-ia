@@ -1,0 +1,32 @@
+---
+import { MONETIZATION_ENABLED } from '../config.ts';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Privacidad"
+  description="Cómo tratamos tus datos: tus archivos se procesan en tu navegador y nunca se suben. Solo medimos visitas de forma agregada."
+  noindex
+>
+  <h1>Privacidad</h1>
+  <h2>Tus archivos</h2>
+  <p>
+    Todas las herramientas funcionan dentro de tu navegador. Los archivos que eliges se procesan en tu
+    dispositivo y <strong>nunca se envían a ningún servidor</strong>: ni a esta web ni a terceros.
+  </p>
+  <h2>Medición de visitas</h2>
+  <p>
+    Para saber qué páginas se usan, la web puede utilizar
+    <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a>, que mide las visitas de forma
+    agregada (páginas vistas, país, navegador y tiempos de carga). Según Cloudflare, no sigue a las personas entre
+    distintas webs.
+  </p>
+  {
+    !MONETIZATION_ENABLED && (
+      <>
+        <h2>Publicidad</h2>
+        <p>Esta web no muestra publicidad.</p>
+      </>
+    )
+  }
+</Base>
