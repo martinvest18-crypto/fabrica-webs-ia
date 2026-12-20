@@ -20,6 +20,9 @@ describe('despliegue', () => {
     expect(h).not.toContain('unsafe-inline');
     expect(h).not.toContain('unsafe-eval');
     expect(h).toContain('X-Content-Type-Options: nosniff');
+    // Hosts de Cloudflare Web Analytics observados en la web publicada (script y envío de datos).
+    expect(h).toMatch(/script-src 'self' https:\/\/static\.cloudflareinsights\.com;/);
+    expect(h).toMatch(/connect-src 'self' https:\/\/cloudflareinsights\.com;/);
     expect(h.split('\n').every((l) => l.length <= 2000)).toBe(true);
   });
 

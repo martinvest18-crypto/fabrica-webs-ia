@@ -1,6 +1,6 @@
 # PROGRESS
 
-**Fase actual:** 4 — Publicar (web en línea; falta verificar Search Console)
+**Fase actual:** 4 — Publicar (todo hecho; esperando a que Google lea el sitemap)
 **Última actualización:** 2026-12-20
 
 ## Hecho
@@ -13,22 +13,22 @@
 - F4: página `/privacidad/` (noindex), etiqueta de Search Console configurable en `factory/site.json`.
 - F4: guía paso a paso en `docs/DESPLIEGUE.md` (valores exactos para Cloudflare Pages).
 - F4 ✅ (PR #4): web publicada en https://fabrica-webs-ia.pages.dev (version.txt = commit de main, CSP activa).
-- F4: etiqueta de verificación de Search Console añadida en `factory/site.json`.
+- F4 ✅ (PR #5): Search Console verificada por el usuario y `sitemap.xml` enviado (27 URLs, 200 OK).
+- F4 ✅: IndexNow activado (`INDEXNOW_ENABLED=true`); primer envío de 27 URLs → HTTP 202.
+- F4 ✅: Web Analytics activa; en la web publicada no hay errores de CSP, ni cookies ni almacenamiento.
 
 ## Siguiente paso exacto
-1. Merge del PR de la etiqueta de Search Console y esperar al despliegue.
-2. Usuario: pulsar Verificar en Search Console y enviar `sitemap.xml` (DESPLIEGUE.md §3).
-3. Usuario: activar Web Analytics (§2); después comprobar en la web cookies y CSP del script.
+1. Usuario (22-23 dic): revisar en Search Console que el sitemap pasa a "Correcto". Si sigue fallando, avisar.
+2. Con el sitemap correcto → F4 terminada → F5: dashboard privado (repo privado + datos diarios).
 
 ## Bloqueos
-- Esperando al usuario para Search Console y Web Analytics.
+- Search Console muestra "No se ha podido obtener" el sitemap (normal al principio; revisar en 1-2 días).
 
 ## Decisiones pendientes (del usuario)
-- OK para activar el aviso automático a IndexNow.
 - HEIC→JPG: solo con OK expreso (libheif es LGPL).
 
 ## Decisiones tomadas
 - Commits con el email actual de Git. Repo público; datos del dashboard (F5) en repo privado.
 - Cloudflare Pages con integración Git (sin claves en GitHub). TS 6. URLs `/<categoría>/<preset>/`.
 - Tests de imagen solo en Chromium. Safari no crea WebP: aviso claro. KB = 1000 bytes.
-- Cookies de Cloudflare Web Analytics: no confirmado en la documentación; se comprobará en la web publicada.
+- Cloudflare Web Analytics: sin cookies ni almacenamiento (comprobado en la web publicada, 2026-12-20).
