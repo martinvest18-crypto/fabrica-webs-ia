@@ -5,6 +5,6 @@
     "key": "aff11dd9453b80e671dd097ad5470c9d",
     "endpoint": "https://api.indexnow.org/indexnow"
   },
-  "googleSiteVerification": "",
-  "note": "siteUrl provisional hasta crear el proyecto en Cloudflare Pages (F4). La clave de IndexNow es pública por diseño (se publica en /<clave>.txt)."
+  "googleSiteVerification": "wUm1etRGhintKqP2hghKMfIJKZeRLaLK6H2SB-fFWxs",
+  "note": "siteUrl confirmado: proyecto de Cloudflare Pages creado (F4). La clave de IndexNow y la etiqueta de Search Console son públicas por diseño."
 }

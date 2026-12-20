@@ -1,6 +1,6 @@
 # PROGRESS
 
-**Fase actual:** 4 — Publicar (código en PR `f4-publicar`; faltan los pasos del usuario)
+**Fase actual:** 4 — Publicar (web en línea; falta verificar Search Console)
 **Última actualización:** 2026-12-20
 
 ## Hecho
@@ -12,15 +12,16 @@
 - F4: `scripts/indexnow.ts` + workflow tras merge (DESACTIVADO hasta OK: variable `INDEXNOW_ENABLED`).
 - F4: página `/privacidad/` (noindex), etiqueta de Search Console configurable en `factory/site.json`.
 - F4: guía paso a paso en `docs/DESPLIEGUE.md` (valores exactos para Cloudflare Pages).
+- F4 ✅ (PR #4): web publicada en https://fabrica-webs-ia.pages.dev (version.txt = commit de main, CSP activa).
+- F4: etiqueta de verificación de Search Console añadida en `factory/site.json`.
 
 ## Siguiente paso exacto
-1. Merge del PR `f4-publicar` con la CI en verde.
-2. Usuario: crear el proyecto en Cloudflare Pages siguiendo `docs/DESPLIEGUE.md` §1 (primer despliegue).
-3. Confirmar la URL `.pages.dev`; si no es `fabrica-webs-ia.pages.dev`, PR para `factory/site.json`.
-4. Usuario: activar Web Analytics (§2) y crear la propiedad de Search Console (§3).
+1. Merge del PR de la etiqueta de Search Console y esperar al despliegue.
+2. Usuario: pulsar Verificar en Search Console y enviar `sitemap.xml` (DESPLIEGUE.md §3).
+3. Usuario: activar Web Analytics (§2); después comprobar en la web cookies y CSP del script.
 
 ## Bloqueos
-- Esperando al usuario para los pasos en Cloudflare y Search Console.
+- Esperando al usuario para Search Console y Web Analytics.
 
 ## Decisiones pendientes (del usuario)
 - OK para activar el aviso automático a IndexNow.
