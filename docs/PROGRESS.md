@@ -4,20 +4,21 @@
 **Última actualización:** 2026-12-23
 
 ## Hecho
-- F0 ✅ herramientas y cuentas · F1 ✅ (PR #1) base anti-fallos · F2 ✅ (PR #2) motor, fuentes, SEO.
+- F0 ✅ cuentas · F1 ✅ (PR #1) base anti-fallos · F2 ✅ (PR #2) motor, fuentes, SEO.
 - F3 ✅ (PR #3): 6 herramientas de imagen, 25 páginas publicables, tests en Chromium real.
 - Licencias: MIT/Apache/BSD/ISC/BlueOak/CC0; MPL-2.0 solo sin modificar; GPL/LGPL/AGPL caso por caso.
-- F4: `_headers` con CSP estricta (sin código en línea) y cabeceras de seguridad; probado en navegador.
-- F4: clave IndexNow pública en `/<clave>.txt`, `version.txt` con el commit publicado.
-- F4: página `/privacidad/` (noindex), etiqueta de Search Console configurable en `factory/site.json`.
-- F4: guía paso a paso en `docs/DESPLIEGUE.md` (valores exactos para Cloudflare Pages).
-- F4 ✅ (PR #4): web publicada en https://fabrica-webs-ia.pages.dev (version.txt = commit de main, CSP activa).
-- F4 ✅ (PR #5): Search Console verificada por el usuario y `sitemap.xml` enviado (27 URLs, 200 OK).
-- F4 ✅: IndexNow activado (`INDEXNOW_ENABLED=true`): avisa solo tras cada merge (HTTP 200). Portada ya indexada en Google.
-- F4 ✅: Web Analytics activa; en la web publicada no hay errores de CSP, ni cookies ni almacenamiento.
+- F4 ✅ (PR #4-#6): web en https://fabrica-webs-ia.pages.dev con CSP estricta y `/privacidad/`; Search Console
+  verificada y portada ya indexada; IndexNow avisa solo tras cada merge; Web Analytics activa, sin cookies.
+- F5: `apps/dashboard` listo y con tests: recogida (Search Console + Cloudflare), estado del sitemap, alerta
+  a los >4 días, HTML y README, "sin datos" en vez de ceros, demo SIMULADO (`pnpm dashboard:demo`).
+- F5: plantilla de recogida diaria (`apps/dashboard/plantilla/diario.yml`) y guía `docs/DASHBOARD.md`.
 
 ## Siguiente paso exacto
-1. F5: modelo de datos, alertas y página del dashboard en `apps/dashboard` (en curso).
+1. Merge del PR `f5-dashboard` con la CI en verde.
+2. Con OK del usuario: crear el repo privado `fabrica-webs-ia-datos` con la plantilla (DASHBOARD.md §1).
+3. Usuario: claves de Google y Cloudflare en GitHub Secrets del repo privado (DASHBOARD.md §2-4).
+4. Primera recogida real (§5). Comprobar los campos de la consulta de Cloudflare (`src/cloudflare.ts`):
+   su documentación no los lista. F5 termina con 7 días seguidos de datos reales.
 
 ## Pendiente, sin bloquear nada
 - Sitemap: el 23 dic se reenvió en Search Console como `sitemap.xml?v=2` y sigue en "No se ha podido obtener".
@@ -25,7 +26,7 @@
   redirecciones, también con user-agent de Googlebot; robots.txt igual), así que no hay nada que arreglar.
 
 ## Bloqueos
-- Ninguno.
+- F5 espera el repo privado y las claves (pasos 2 y 3).
 
 ## Decisiones pendientes (del usuario)
 - HEIC→JPG: solo con OK expreso (libheif es LGPL).
