@@ -1,0 +1,5 @@
+{
+  "name": "@fabrica/dashboard",
+  "private": true,
+  "type": "module"
+}
