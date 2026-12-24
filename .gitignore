@@ -5,3 +5,8 @@ dist/
 .env.*
 .DS_Store
 .claude/
+
+# Dashboard privado: ni los datos reales ni las claves entran en este repositorio público
+apps/dashboard/datos/
+apps/dashboard/salida/
+*service-account*.json

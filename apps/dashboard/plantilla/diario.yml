@@ -1,0 +1,61 @@
+name: Recogida diaria
+
+# Va en el repositorio PRIVADO de datos, en .github/workflows/diario.yml.
+# Usa el código del repositorio público y guarda aquí los datos y el dashboard.
+on:
+  schedule:
+    - cron: "23 7 * * *" # 07:23 UTC; fuera de la hora en punto, cuando GitHub va más cargado
+  workflow_dispatch: # botón "Run workflow" para lanzarla a mano
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: diario
+
+jobs:
+  recoger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: martinvest18-crypto/fabrica-webs-ia
+          path: codigo
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: codigo/.node-version
+      - name: Recoger datos
+        env: # Solo este paso ve las claves
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node codigo/apps/dashboard/src/cli.ts recoger --datos datos
+      - name: Generar el dashboard
+        run: node codigo/apps/dashboard/src/cli.ts generar --datos datos --salida .
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos README.md dashboard.html
+          git diff --cached --quiet || git commit -qm "datos: $(date -u +%F)"
+          git push -q
+      - name: Avisar si el sitemap lleva más de 4 días con error
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ESTADO=$(node codigo/apps/dashboard/src/cli.ts alerta --datos datos --salida "$RUNNER_TEMP")
+          ABIERTA=$(gh issue list --state open --label alerta-sitemap --json number --jq '.[0].number // empty')
+          echo "Alerta del sitemap: $ESTADO"
+          if [ "$ESTADO" = activa ] && [ -z "$ABIERTA" ]; then
+            gh label create alerta-sitemap --color DC3C3D --force
+            gh issue create --title "El sitemap lleva más de 4 días con error" --label alerta-sitemap \
+              --assignee "$GITHUB_REPOSITORY_OWNER" --body-file "$RUNNER_TEMP/alerta.md"
+          elif [ "$ESTADO" = resuelta ] && [ -n "$ABIERTA" ]; then
+            gh issue close "$ABIERTA" --comment "Google ya lee el sitemap correctamente."
+          fi
+      - name: Avisar si falló alguna fuente
+        run: node codigo/apps/dashboard/src/cli.ts verificar --datos datos

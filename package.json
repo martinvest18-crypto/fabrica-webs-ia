@@ -14,6 +14,8 @@
     "test": "vitest run",
     "build": "pnpm --filter web build",
     "dev": "pnpm --filter web dev",
+    "dashboard": "node apps/dashboard/src/cli.ts generar",
+    "dashboard:demo": "node apps/dashboard/src/cli.ts demo",
     "licenses": "node scripts/licenses.ts",
     "new:tool": "node packages/factory/src/cli.ts tool",
     "new:preset": "node packages/factory/src/cli.ts preset",
